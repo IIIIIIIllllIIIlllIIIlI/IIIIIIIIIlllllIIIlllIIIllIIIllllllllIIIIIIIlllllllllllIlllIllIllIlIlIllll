@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人精釀咖啡沖煮日誌</title>
+  <style>
+    :root {
+      --bg: #0c1420;
+      --card: rgba(16, 26, 44, 0.95);
+      --text: #f4f7ff;
+      --accent: #ff8b6a;
+      --accent-dark: #ff6e44;
+      --muted: #9bb1d4;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(255, 139, 106, 0.18), transparent 30%),
+        linear-gradient(180deg, #111827 0%, #0a101f 100%);
+      color: var(--text);
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: min(980px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      padding: 40px 36px 28px;
+      background: linear-gradient(135deg, rgba(255, 139, 106, 0.15), rgba(77, 120, 255, 0.1));
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 760px;
+    }
+
+    .form-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 32px 36px 40px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e7edf8;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      padding: 14px 16px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(255, 139, 106, 0.6);
+      box-shadow: 0 0 0 4px rgba(255, 139, 106, 0.12);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .button,
+    .secondary-button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .button {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(255, 139, 106, 0.2);
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      background: var(--accent-dark);
+    }
+
+    .secondary-button {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .secondary-button:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .status {
+      margin-top: 12px;
+      color: #b7d8ff;
+      font-size: 0.97rem;
+      min-height: 24px;
+    }
+
+    @media (max-width: 760px) {
+      .form-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .form-card {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>個人精釀咖啡沖煮日誌</h1>
+      <p>記錄你的咖啡豆、沖煮參數與風味體驗。輸入生產國家英文後可自動帶入國家資訊，並將紀錄傳送到 Google 試算表。</p>
+    </section>
+
+    <form id="coffeeForm" class="form-card">
+      <div class="field">
+        <label for="beanName">咖啡豆名稱</label>
+        <input id="beanName" name="beanName" type="text" placeholder="例如：耶加雪菲" required />
+      </div>
+
+      <div class="field">
+        <label for="countryInput">生產國家英文</label>
+        <input id="countryInput" name="countryInput" type="text" placeholder="例如：Ethiopia" required />
+      </div>
+
+      <div class="field">
+        <label for="flavorDescription">風味描述</label>
+        <textarea id="flavorDescription" name="flavorDescription" placeholder="例如：柑橘、花香、蜂蜜甜" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="brewTemp">沖煮水溫 (°C)</label>
+        <input id="brewTemp" name="brewTemp" type="number" min="60" max="100" step="1" placeholder="例如：92" required />
+      </div>
+
+      <div class="field">
+        <label for="rating">美味評分</label>
+        <select id="rating" name="rating" required>
+          <option value="">請選擇</option>
+          <option value="1">★☆☆☆☆</option>
+          <option value="2">★★☆☆☆</option>
+          <option value="3">★★★☆☆</option>
+          <option value="4">★★★★☆</option>
+          <option value="5">★★★★★</option>
+        </select>
+      </div>
+
+      <div class="field full-width">
+        <div class="actions">
+          <button type="button" id="autoFillBtn" class="secondary-button">自動帶入國家資訊</button>
+          <button type="submit" id="submitBtn" class="button">送出</button>
+        </div>
+        <p class="note">請先輸入生產國家英文，點擊「自動帶入國家資訊」，系統會嘗試填入國家全名與區域到風味描述。</p>
+        <div id="statusMessage" class="status"></div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const GAS_URL = "填入你的GAS網址"; // TODO: 將此處替換為你部署後的 GAS Web App URL
+
+    const form = document.getElementById("coffeeForm");
+    const autoFillBtn = document.getElementById("autoFillBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMessage = document.getElementById("statusMessage");
+
+    autoFillBtn.addEventListener("click", async () => {
+      const countryValue = document.getElementById("countryInput").value.trim();
+      if (!countryValue) {
+        statusMessage.textContent = "請先輸入生產國家英文，再點擊自動帶入。";
+        return;
+      }
+
+      statusMessage.textContent = "正在查詢國家資訊...";
+      try {
+        const response = await fetch(`https://restcountries.com/v3.1/name/${encodeURIComponent(countryValue)}?fullText=false`);
+        if (!response.ok) {
+          throw new Error("無法取得國家資料");
+        }
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          throw new Error("找不到國家資料");
+        }
+
+        const country = data[0];
+        const officialName = country.name?.official || country.name?.common || countryValue;
+        const region = country.region || "未知區域";
+        const flavorField = document.getElementById("flavorDescription");
+
+        flavorField.value = `來源：${officialName}，區域：${region}。建議風味：花香、柑橘、巧克力。`;
+        statusMessage.textContent = "已自動帶入國家資訊，請確認內容後送出。";
+      } catch (error) {
+        statusMessage.textContent = "自動帶入失敗，請改用手動填寫。";
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "傳送中...";
+      statusMessage.textContent = "正在傳送資料到後端...";
+
+      const payload = {
+        beanName: document.getElementById("beanName").value.trim(),
+        countryInput: document.getElementById("countryInput").value.trim(),
+        flavorDescription: document.getElementById("flavorDescription").value.trim(),
+        brewTemp: document.getElementById("brewTemp").value.trim(),
+        rating: document.getElementById("rating").value,
+      };
+
+      try {
+        await fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        statusMessage.textContent = "已成功發送，若 GAS 端運作正常，資料會自動寫入試算表。";
+        form.reset();
+      } catch (error) {
+        statusMessage.textContent = "傳送失敗，請稍後再試。";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送出";
+      }
+    });
+  </script>
+</body>
+</html>
